@@ -64,3 +64,40 @@ header {
   color: var(--text-muted);
   margin-top: 2px;
 }
+
+.hud-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.level-btns button,
+.hud-stats > button {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.level-btns button:hover,
+.hud-stats > button:hover {
+  border-color: var(--accent-brass);
+  color: var(--accent-brass);
+}
+
+.level-btns button.active {
+  background: linear-gradient(180deg, var(--accent-brass) 0%, var(--accent-brass-dark) 100%);
+  color: #101815;
+  border-color: #fef08a;
+}

@@ -168,3 +168,30 @@ header {
   line-height: 1.55;
   color: var(--text-primary);
 }
+
+.primary-btn {
+  background: linear-gradient(180deg, #facc15 0%, var(--accent-brass-dark) 100%);
+  color: #101815;
+  border: 1px solid #fef08a;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 20px rgba(230, 184, 92, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(230, 184, 92, 0.35);
+}
+
+.primary-btn:focus-visible,
+.level-btns button:focus-visible,
+.hud-stats > button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}

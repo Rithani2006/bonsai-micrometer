@@ -308,7 +308,17 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 window.addEventListener('keydown', (e) => {
-  gameState.keys[e.key.toLowerCase()] = true;
+  const key = e.key.toLowerCase();
+  if (key === 'r' && gameState.isPlaying) {
+    resetCurrentLevel();
+    return;
+  }
+  if (e.code === 'Space' && !overlay.classList.contains('hidden')) {
+    e.preventDefault();
+    overlayBtn.click();
+    return;
+  }
+  gameState.keys[key] = true;
 });
 
 window.addEventListener('keyup', (e) => {

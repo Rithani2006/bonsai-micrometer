@@ -237,3 +237,30 @@ header {
   height: 9px;
   border-radius: 50%;
 }
+
+@media (max-width: 720px) {
+  body {
+    padding: 8px;
+  }
+
+  header {
+    padding: 12px 14px;
+  }
+
+  .title-area h1 {
+    font-size: 1rem;
+  }
+
+  #overlay h2 {
+    font-size: 1.25rem;
+  }
+
+  #overlay p {
+    font-size: 0.85rem;
+  }
+
+  #controls-bar {
+    padding: 10px 14px;
+    font-size: 0.75rem;
+  }
+}

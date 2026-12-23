@@ -229,9 +229,10 @@ function startGame() {
 }
 
 function updateHUD() {
+  const clampedIntegrity = Math.max(0, Math.min(100, Math.round(gameState.integrity)));
   goalStatus.textContent = `Marbles: ${gameState.marblesSaved} / ${gameState.totalMarbles}`;
-  integrityStatus.textContent = `Integrity: ${Math.max(0, Math.round(gameState.integrity))}%`;
-  integrityStatus.style.color = gameState.integrity < 40 ? '#ef4444' : '#eef5f0';
+  integrityStatus.textContent = `Integrity: ${clampedIntegrity}%`;
+  integrityStatus.style.color = clampedIntegrity < 40 ? '#ef4444' : '#eef5f0';
 }
 
 function spawnParticles(x, y, color, count = 14) {

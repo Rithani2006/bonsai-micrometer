@@ -275,12 +275,34 @@ canvas.addEventListener('mousedown', (e) => {
 });
 
 window.addEventListener('mousemove', (e) => {
-  if (!gameState.draggingThimble) return;
   const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
   const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-  const deltaY = my - gameState.dragStartY;
-  const newVal = gameState.dragStartValue + deltaY * 0.0045;
-  gameState.draggingThimble.value = Math.max(0, Math.min(1, newVal));
+
+  if (gameState.draggingThimble) {
+    const deltaY = my - gameState.dragStartY;
+    const newVal = gameState.dragStartValue + deltaY * 0.0045;
+    gameState.draggingThimble.value = Math.max(0, Math.min(1, newVal));
+    canvas.style.cursor = 'ns-resize';
+    return;
+  }
+
+  let cursor = 'default';
+  for (let knot of gameState.branchKnots) {
+    if (Math.hypot(mx - knot.x, my - knot.y) <= knot.r + 14) {
+      cursor = 'pointer';
+      break;
+    }
+  }
+  if (cursor === 'default') {
+    for (let t of gameState.thimbles) {
+      if (Math.abs(mx - t.x) < 42 && Math.abs(my - t.y) < 35) {
+        cursor = 'ns-resize';
+        break;
+      }
+    }
+  }
+  canvas.style.cursor = cursor;
 });
 
 window.addEventListener('mouseup', () => {

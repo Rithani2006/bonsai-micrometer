@@ -677,7 +677,8 @@ function drawBridges() {
     ctx.setLineDash([]);
 
     if (b.targetY) {
-      ctx.strokeStyle = "rgba(74, 222, 128, 0.5)";
+      const hintAlpha = 0.4 + Math.sin(gameState.time * 0.08) * 0.2;
+      ctx.strokeStyle = `rgba(74, 222, 128, ${hintAlpha.toFixed(2)})`;
       ctx.strokeRect(b.x, b.targetY, b.w, b.h);
       ctx.fillStyle = "#4ade80";
       ctx.font = "11px sans-serif";

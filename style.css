@@ -101,3 +101,14 @@ header {
   color: #101815;
   border-color: #fef08a;
 }
+
+.badge {
+  background: rgba(11, 18, 15, 0.85);
+  border: 1px solid var(--border-accent);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}

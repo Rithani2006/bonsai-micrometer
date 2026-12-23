@@ -197,6 +197,7 @@ function selectLevel(lvl) {
   overlayTitle.textContent = cfg.title;
   overlayDesc.textContent = cfg.desc;
   overlayBtn.textContent = "Start Level " + lvl;
+  overlayBtn.onclick = () => startGame();
   overlay.classList.remove('hidden');
 
   resetStateData();

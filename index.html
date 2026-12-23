@@ -17,21 +17,21 @@
     </div>
 
     <div class="hud-stats">
-      <div class="level-btns">
+      <div class="level-btns" role="group" aria-label="Level selector">
         <button id="btn-lvl-1" class="active" onclick="selectLevel(1)">Lvl 1</button>
         <button id="btn-lvl-2" onclick="selectLevel(2)">Lvl 2</button>
         <button id="btn-lvl-3" onclick="selectLevel(3)">Lvl 3</button>
       </div>
-      <div class="badge" id="goal-status">Marbles: 0 / 1</div>
-      <div class="badge" id="integrity-status">Integrity: 100%</div>
-      <button onclick="resetCurrentLevel()">↻ Reset</button>
+      <div class="badge" id="goal-status" aria-live="polite">Marbles: 0 / 1</div>
+      <div class="badge" id="integrity-status" aria-live="polite">Integrity: 100%</div>
+      <button onclick="resetCurrentLevel()" aria-label="Reset current level">↻ Reset</button>
     </div>
   </header>
 
   <div id="canvas-container">
-    <canvas id="gameCanvas" width="960" height="540"></canvas>
+    <canvas id="gameCanvas" width="960" height="540" aria-label="Bonsai Micrometer game canvas"></canvas>
 
-    <div id="overlay">
+    <div id="overlay" role="dialog" aria-modal="false" aria-labelledby="overlay-title">
       <h2 id="overlay-title">Level 1: Guided Starter Stage</h2>
       <p id="overlay-desc">
         Use your Mouse Wheel or Drag the Brass Micrometer Thimble (or press Q/E, A/D, Z/C) to align the narrow bridge with the bonsai terraces. Guide the rolling marble safely to the golden Zen Basin!

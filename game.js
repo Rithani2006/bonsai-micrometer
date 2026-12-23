@@ -309,6 +309,51 @@ window.addEventListener('mouseup', () => {
   gameState.draggingThimble = null;
 });
 
+function getCanvasPoint(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (clientX - rect.left) * (canvas.width / rect.width),
+    y: (clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+canvas.addEventListener('touchstart', (e) => {
+  if (!e.touches.length) return;
+  const { x: mx, y: my } = getCanvasPoint(e.touches[0].clientX, e.touches[0].clientY);
+
+  for (let knot of gameState.branchKnots) {
+    if (Math.hypot(mx - knot.x, my - knot.y) <= knot.r + 18) {
+      e.preventDefault();
+      knot.r = knot.baseR;
+      knot.pruningFlash = 1.0;
+      spawnParticles(knot.x, knot.y, "#4ade80", 12);
+      return;
+    }
+  }
+
+  for (let t of gameState.thimbles) {
+    if (Math.abs(mx - t.x) < 46 && Math.abs(my - t.y) < 38) {
+      e.preventDefault();
+      gameState.draggingThimble = t;
+      gameState.dragStartY = my;
+      gameState.dragStartValue = t.value;
+      break;
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchmove', (e) => {
+  if (!gameState.draggingThimble || !e.touches.length) return;
+  e.preventDefault();
+  const { y: my } = getCanvasPoint(e.touches[0].clientX, e.touches[0].clientY);
+  const deltaY = my - gameState.dragStartY;
+  gameState.draggingThimble.value = Math.max(0, Math.min(1, gameState.dragStartValue + deltaY * 0.0045));
+}, { passive: false });
+
+canvas.addEventListener('touchend', () => {
+  gameState.draggingThimble = null;
+});
+
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
   if (!gameState.isPlaying) return;

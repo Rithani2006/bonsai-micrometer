@@ -210,6 +210,7 @@ function resetStateData() {
   gameState.marblesSaved = 0;
   gameState.totalMarbles = cfg.totalMarbles;
   gameState.time = 0;
+  gameState.draggingThimble = null;
   gameState.particles = [];
   cfg.setup();
   updateHUD();

@@ -112,3 +112,59 @@ header {
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
+
+#canvas-container {
+  position: relative;
+  width: 100%;
+  background: #0d1512;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  max-width: 960px;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #12201b 0%, #0b1310 76%, #0d1512 100%);
+  touch-action: none;
+}
+
+#overlay {
+  position: absolute;
+  inset: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: rgba(11, 18, 15, 0.86);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  gap: 14px;
+  transition: opacity 0.2s ease;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+#overlay h2 {
+  font-size: 1.55rem;
+  color: var(--accent-brass);
+  letter-spacing: 0.03em;
+}
+
+#overlay p {
+  max-width: 560px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
